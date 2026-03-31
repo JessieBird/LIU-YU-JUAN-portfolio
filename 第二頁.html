@@ -1,0 +1,153 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LIU YU JUAN Portfolio - Photography</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #E8E8E8;
+      color: #000;
+      font-family: 'Times New Roman', serif;
+      font-weight: normal;
+    }
+
+    .header {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 40px 20px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .header p {
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .gallery-vertical {
+      max-width: 800px;
+      margin: 40px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      padding: 0 20px;
+    }
+
+    .gallery-item {
+      background-color: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(4px);
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .gallery-item img {
+      max-width: 100%;
+      height: auto;
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+
+    .gallery-item img:hover {
+      transform: scale(1.02);
+    }
+
+    .footer {
+      background-color: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    .corner-button {
+      position: fixed;
+      top: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+      border: none;
+      border-radius: 20px;
+      background-color: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      z-index: 999;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    #home-button {
+      left: 12px;
+    }
+
+    #music-toggle {
+      right: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgm" src="music/bgm.mp3" autoplay loop></audio>
+<audio id="click-sound" src="music/click.mp3"></audio>
+
+<button class="corner-button" id="home-button" onclick="goHome()">← Home</button>
+<button class="corner-button" id="music-toggle" onclick="toggleMusic()">🔈</button>
+	
+<div class="header">
+  <h1>LIU YU JUAN Portfolio</h1>
+  <p>Photography Works</p>
+</div>
+
+<div class="gallery-vertical">
+  <div class="gallery-item"><img src="img/photo1.jpg" alt="Work 1" onclick="playClick()"></div>
+  <div class="gallery-item"><img src="img/photo2.jpg" alt="Work 2" onclick="playClick()"></div>
+  <div class="gallery-item"><img src="img/photo3.jpg" alt="Work 3" onclick="playClick()"></div>
+  <div class="gallery-item"><img src="img/photo4.JPG" alt="Work 4" onclick="playClick()"></div>
+  <div class="gallery-item"><img src="img/photo5.jpg" alt="Work 5" onclick="playClick()"></div>
+  <div class="gallery-item"><img src="img/photo6.jpg" alt="Work 6" onclick="playClick()"></div>
+</div>
+
+<div class="footer">
+  ★ Contact Information：<br />
+  ✉️ lynn227722@gmail.com
+</div>
+
+<script>
+  const bgm = document.getElementById("bgm");
+  const clickSound = document.getElementById("click-sound");
+  const musicToggleBtn = document.getElementById("music-toggle");
+
+  function playClick() {
+    if (clickSound) {
+      clickSound.currentTime = 0;
+      clickSound.play();
+    }
+  }
+
+  function toggleMusic() {
+    bgm.muted = !bgm.muted;
+    musicToggleBtn.textContent = bgm.muted ? "🔇" : "🔈";
+  }
+
+  function goHome() {
+    playClick();
+    window.location.href = "portfolio.html"; 
+  }
+
+  window.addEventListener("load", function () {
+    if (bgm) {
+      bgm.volume = 0.2;
+      bgm.play().catch(() => {
+        document.body.addEventListener("click", () => {
+          bgm.play();
+        }, { once: true });
+      });
+    }
+  });
+</script>
+
+</body>
+</html>

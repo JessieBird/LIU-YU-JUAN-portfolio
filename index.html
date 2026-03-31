@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LIU YU JUAN Portfolio</title>
+  <style>
+    #music-toggle {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border: none;
+      border-radius: 100px;
+      padding: 6px 10px;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 999;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+
+<body>
+  
+  <audio id="bgm" src="music/bgm.mp3" autoplay loop></audio>
+  <audio id="click-sound" src="music/click.mp3"></audio>
+
+ 
+  <button id="music-toggle" onclick="toggleMusic()">🔈</button>
+
+ 
+  <div style="background-color: #FFFFFF; text-align: center; padding: 30px 20px;">
+    <h1 style="color: #000000; margin-bottom: 5px;">LIU YU JUAN Portfolio</h1>
+    <p style="color: #000000; font-size: 14px; margin-top: 0;">Born in Taiwan. This is what I try to say.</p>
+  </div>
+
+  <div style="background-color: #E8E8E8; text-align: center; padding: 60px 20px 80px 20px;">
+    <div style="width: 500px; margin: 0 auto; text-align: left;">
+      <ul style="list-style-type: disc; padding-left: 20px; margin: 0;">
+        <li style="margin-bottom: 40px;">
+          <a href="第二頁.html" onclick="playClick()" style="text-decoration: underline; color: #000; font-weight: bold;">photography</a><br />
+          <img src="img/004.jpg" width="100%" style="margin-top: 10px">
+        </li>
+        <li style="margin-bottom: 40px;">
+          <a href="第三頁.html" onclick="playClick()" style="text-decoration: underline; color: #000; font-weight: bold;">3D Object Design</a><br />
+          <img src="img/007.jpg" width="100%" style="margin-top: 10px">
+        </li>
+        <li style="margin-bottom: 40px;">
+          <a href="第四頁.html" onclick="playClick()" style="text-decoration: underline; color: #000; font-weight: bold;">Graphic Design</a><br />
+          <img src="img/009.jpg" width="100%" style="margin-top: 10px">
+        </li>
+        <li>
+          <a href="第五頁.html" onclick="playClick()" style="text-decoration: underline; color: #000; font-weight: bold;">painting</a><br />
+          <img src="img/008.jpg" width="100%" style="margin-top: 10px;">
+        </li>
+      </ul>
+    </div>
+  </div>
+
+ 
+  <div style="background-color: #000000; color: #ffffff; text-align: center; padding: 20px;">
+    ★ Contact Information：<br />
+    ✉️ lynn227722@gmail.com
+  </div>
+
+ 
+  <script>
+    const bgm = document.getElementById('bgm');
+    const clickSound = document.getElementById('click-sound');
+    const toggleBtn = document.getElementById('music-toggle');
+
+    function toggleMusic() {
+      bgm.muted = !bgm.muted;
+      toggleBtn.textContent = bgm.muted ? "🔇" : "🔈";
+    }
+
+    function playClick() {
+      if (clickSound) {
+        clickSound.currentTime = 0;
+        clickSound.play();
+      }
+    }
+
+    window.addEventListener('load', function () {
+      if (bgm) {
+        bgm.volume = 0.2;
+        bgm.play().catch(() => {
+          document.body.addEventListener('click', () => {
+            bgm.play();
+          }, { once: true });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
